@@ -1,0 +1,4 @@
+# Build context of docker/Dockerfile: only the dependency files, never code or data.
+*
+!pyproject.toml
+!uv.lock
