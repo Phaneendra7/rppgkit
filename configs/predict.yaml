@@ -9,8 +9,9 @@ defaults:
   # MLflow tracking (configs/hydra/callbacks/): off until rppgkit.tracking knows
   # the predict stage.
   - override hydra/callbacks: none
-  # SLURM resources for -m runs. configs/hydra/launcher/<name>.yaml
-  - override hydra/launcher: slurm_gpu
+  # -m runs one after another on this machine's GPU, without SLURM (e.g. the lab's
+  # evaluation workstation). configs/hydra/launcher/<name>.yaml
+  - override hydra/launcher: local_gpu
   - _self_
 
 # The run folder of evaluate.py or train.py to test (.hydra/, metrics.json and the
